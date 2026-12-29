@@ -81,7 +81,7 @@ const I18N = {
     "b4.t": "嵌入式系统",
     "b4.d": "微控制器固件（Arduino、ESP32、STM32）、实时控制与软硬件集成。",
     "projects.title": "精选项目",
-    "projects.lead": "这两个项目都源于实验室里的日常问题：一台手动操作很繁琐的仪器，以及每换一个样品就要从头重建的分析流程。它们都在我的 <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a> 上。",
+    "projects.lead": "这些项目都源于实验室里的日常需求：一台手动操作很繁琐的仪器，每换一个样品就要从头重建的分析流程，以及需要一个安全的统一存放处的研究数据。更多作品见我的 <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a>。",
     "p1.desc": "一款用于 Lake Shore 335 型低温温度控制器的独立 Windows 桌面应用，使用 Python 和 PyQt5 编写。它会扫描可用的 COM 端口，通过串口连接仪器，并在后台轮询，使测量过程中窗口始终保持响应。两路传感器输入实时读取并随时间绘图，设定点、PID 参数、升温速率和加热器档位都可以在应用中修改，而无需操作前面板。仪器通信位于独立模块中，与界面分离；整个程序用 PyInstaller 打包，可在未安装 Python 的实验室电脑上运行。",
     "p2.desc": "一款免费开源的程序，用于分析拉曼光谱序列，从原始文件一直到物理结果。它有两个版本：适用于 Windows、macOS 和 Linux 的 Python 桌面应用，以及面向 MATLAB 用户的附加组件。它载入随温度或其他变量采集的光谱文件夹，进行校正（暗电流、波数校准、仪器响应、玻色因子），对每条光谱拟合峰和背景，并在整个序列中追踪每个峰。随后用 Klemens、Balkanski、Landau 或自定义模型拟合温度依赖，并导出论文级图表及其背后的数据。Python 版本还可以生成 PDF、LaTeX 或网页格式的论文草稿。",
     "p2.stack": "Python · MATLAB · 曲线拟合 · Windows、macOS、Linux",
@@ -89,6 +89,8 @@ const I18N = {
     "p2.py": "Python 版",
     "p2.ml": "MATLAB 版",
     "p2.org": "GitHub 组织",
+    "p3.desc": "一套供单个实验室自行部署的科研数据管理系统。它把项目、样品、实验、原始与处理后的文件、实验方案、实验记录和审阅集中在一处，按项目设置访问权限，并由课题组负责人监督。每个文件版本都会保留并用 SHA-256 校验，因此任何内容都不会被覆盖。它还涵盖仪器、库存、任务、论文和数据集发布，并提供备份和可选的两步登录。系统运行在实验室自己的 Ubuntu 服务器和内部网络中，不与任何人共享数据。该项目开源，目前仍在测试阶段，尚不适合正式生产使用。",
+    "p3.repo": "GitHub 代码库",
   },
 
   fr: {
@@ -167,7 +169,7 @@ const I18N = {
     "b4.t": "Systèmes embarqués",
     "b4.d": "Firmware de microcontrôleurs (Arduino, ESP32, STM32), contrôle en temps réel et intégration matériel-logiciel.",
     "projects.title": "Projets choisis",
-    "projects.lead": "Ces deux projets sont nés de problèmes quotidiens au labo : un instrument fastidieux à piloter à la main, et une analyse reconstruite de zéro pour chaque nouvel échantillon. Ils sont sur mon <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+    "projects.lead": "Ces projets sont nés de besoins quotidiens au labo : un instrument fastidieux à piloter à la main, une analyse reconstruite de zéro pour chaque nouvel échantillon, et des données de recherche qui avaient besoin d'un endroit sûr et unique. D'autres travaux sont sur mon <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
     "p1.desc": "Une application de bureau Windows autonome pour le contrôleur de température cryogénique Lake Shore Model 335, écrite en Python avec PyQt5. Elle détecte les ports COM disponibles, se connecte à l'instrument en série et l'interroge en arrière-plan, pour que la fenêtre reste réactive pendant une mesure. Les deux entrées de capteur sont lues en direct et tracées en fonction du temps, et la consigne, les paramètres PID, la vitesse de rampe et la plage de chauffage se règlent depuis l'application plutôt que sur la face avant. La communication avec l'instrument vit dans son propre module, séparé de l'interface, et l'ensemble est empaqueté avec PyInstaller pour tourner sur une machine du labo sans Python installé.",
     "p2.desc": "Un programme libre et gratuit pour analyser des séries de spectres Raman, des fichiers bruts jusqu'à la physique. Il existe en deux versions : une application de bureau Python pour Windows, macOS et Linux, et un module complémentaire pour les utilisateurs de MATLAB. Il charge un dossier de spectres acquis en fonction de la température ou d'une autre variable, les corrige (courant d'obscurité, calibration en nombre d'onde, réponse instrumentale, facteur de Bose), ajuste les pics et les fonds de chaque spectre et suit chaque pic le long de la série. Il ajuste ensuite la dépendance en température avec les modèles de Klemens, Balkanski, Landau ou vos propres modèles, et exporte des figures prêtes à publier avec les valeurs qui les sous-tendent. La version Python peut aussi rédiger un brouillon d'article en PDF, LaTeX ou page web.",
     "p2.stack": "Python · MATLAB · ajustement de courbes · Windows, macOS, Linux",
@@ -175,6 +177,8 @@ const I18N = {
     "p2.py": "Version Python",
     "p2.ml": "Version MATLAB",
     "p2.org": "Organisation GitHub",
+    "p3.desc": "Un système de gestion des données de recherche auto-hébergé, conçu pour un laboratoire. Il réunit au même endroit projets, échantillons, expériences, fichiers bruts et traités, protocoles, cahiers de laboratoire et relectures, avec des accès définis par projet et une supervision par le responsable d'équipe. Chaque version de fichier est conservée et vérifiée par SHA-256 : rien ne peut être écrasé. Il couvre aussi les instruments, l'inventaire, les tâches, les publications et la diffusion de jeux de données, avec des sauvegardes et une connexion en deux étapes facultative. Il fonctionne sur le serveur Ubuntu du labo, dans le réseau local, et ne partage aucune donnée. Le projet est open source et encore en phase de test, pas encore prêt pour la production.",
+    "p3.repo": "Dépôt GitHub",
   },
 
   es: {
@@ -253,7 +257,7 @@ const I18N = {
     "b4.t": "Sistemas embebidos",
     "b4.d": "Firmware de microcontroladores (Arduino, ESP32, STM32), control en tiempo real e integración hardware-software.",
     "projects.title": "Proyectos destacados",
-    "projects.lead": "Ambos surgieron de problemas cotidianos en el laboratorio: un instrumento tedioso de manejar a mano y un análisis que se rehacía desde cero para cada muestra nueva. Están en mi <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+    "projects.lead": "Estos proyectos surgieron de necesidades cotidianas en el laboratorio: un instrumento tedioso de manejar a mano, un análisis que se rehacía desde cero para cada muestra nueva y unos datos de investigación que necesitaban un lugar único y seguro. Hay más trabajos en mi <a href=\"https://github.com/shubham-farswan\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
     "p1.desc": "Una aplicación de escritorio independiente para Windows para el controlador de temperatura criogénico Lake Shore Model 335, escrita en Python con PyQt5. Busca los puertos COM disponibles, se conecta al instrumento por puerto serie y lo consulta en segundo plano, de modo que la ventana sigue respondiendo durante una medida. Las dos entradas de sensor se leen en vivo y se grafican frente al tiempo, y la consigna, los parámetros PID, la velocidad de rampa y el rango del calentador se pueden cambiar desde la aplicación en lugar del panel frontal. La comunicación con el instrumento vive en su propio módulo, separado de la interfaz, y todo se empaqueta con PyInstaller para que funcione en un equipo del laboratorio sin Python instalado.",
     "p2.desc": "Un programa libre y gratuito para analizar series de espectros Raman, desde los archivos sin procesar hasta la física. Tiene dos versiones: una aplicación de escritorio en Python para Windows, macOS y Linux, y un complemento para usuarios de MATLAB. Carga una carpeta de espectros medidos frente a la temperatura u otra variable, los corrige (corriente oscura, calibración de número de onda, respuesta instrumental, factor de Bose), ajusta picos y fondos en cada espectro y sigue cada pico a lo largo de la serie. Después ajusta la dependencia con la temperatura con los modelos de Klemens, Balkanski, Landau o los tuyos propios, y exporta figuras listas para publicar junto con los números que las respaldan. La versión en Python también puede redactar un borrador de artículo en PDF, LaTeX o página web.",
     "p2.stack": "Python · MATLAB · ajuste de curvas · Windows, macOS, Linux",
@@ -261,6 +265,8 @@ const I18N = {
     "p2.py": "Versión Python",
     "p2.ml": "Versión MATLAB",
     "p2.org": "Organización en GitHub",
+    "p3.desc": "Un sistema de gestión de datos de investigación autoalojado, pensado para un laboratorio. Reúne en un solo lugar proyectos, muestras, experimentos, archivos originales y procesados, protocolos, cuadernos y revisiones, con acceso definido por proyecto y supervisión del investigador principal. Cada versión de un archivo se conserva y se verifica con SHA-256, así que nada se puede sobrescribir. También cubre instrumentos, inventario, tareas, publicaciones y publicación de conjuntos de datos, con copias de seguridad e inicio de sesión en dos pasos opcional. Funciona en el servidor Ubuntu del propio laboratorio, dentro de la red local, y no comparte datos con nadie. Es de código abierto y sigue en pruebas, todavía no está listo para producción.",
+    "p3.repo": "Repositorio en GitHub",
   },
 };
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <!-- Day/night: set before first paint. Saved choice, else the visitor's system setting -->
   <script>
     (function () {
@@ -108,13 +108,14 @@
         <h2 class="section__title reveal" data-i18n="projects.title">Selected projects</h2>
         <div class="reveal">
           <p class="section__lead" data-i18n="projects.lead">
-            Both of these grew out of everyday problems in the lab - an instrument that
-            was tedious to drive by hand, and an analysis that was being rebuilt from
-            scratch for every new sample. They live on my
+            These projects grew out of everyday needs in the lab: an instrument that
+            was tedious to drive by hand, an analysis that was being rebuilt from
+            scratch for every new sample, and research data that needed one safe place.
+            More of my work is on
             <a href="https://github.com/shubham-farswan" target="_blank" rel="noopener">GitHub</a>.
           </p>
         </div>
-        <div class="cards">
+        <div class="cards cards--projects">
           <article class="card reveal">
             <h3>Lake Shore 335 Controller GUI</h3>
             <p data-i18n="p1.desc">
@@ -153,6 +154,22 @@
               <a href="https://github.com/RamanSuite" target="_blank" rel="noopener" data-i18n="p2.org">GitHub organization</a>
             </p>
           </article>
+          <article class="card reveal">
+            <h3>RDMS</h3>
+            <p data-i18n="p3.desc">
+              A self-hosted research data management system for one laboratory. It keeps
+              projects, samples, experiments, raw and processed files, protocols, notebooks
+              and reviews in one place, with access set per project and supervision by the
+              PI. Every file version is kept and checked with SHA-256, so nothing can be
+              overwritten. It also covers instruments, inventory, tasks, publications and
+              dataset releases, with backups and optional two-step sign-in. It runs on the
+              lab's own Ubuntu server inside the local network, and shares no data with
+              anyone. It is open source and still in testing, not yet ready for production
+              use.
+            </p>
+            <p style="margin-top:0.75rem"><em>Python · FastAPI · PostgreSQL · Next.js · TypeScript · Docker</em></p>
+            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/RDMS" target="_blank" rel="noopener" data-i18n="p3.repo">GitHub repository</a></p>
+          </article>
         </div>
       </div>
     </section>
@@ -178,7 +195,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
