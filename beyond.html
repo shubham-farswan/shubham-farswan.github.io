@@ -8,8 +8,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Day/night: set before first paint. Saved choice, else the visitor's system setting -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +38,10 @@
           <option value="fr" lang="fr">Français</option>
           <option value="es" lang="es">Español</option>
         </select>
+        <button class="theme-toggle" type="button" aria-label="Switch day / night mode" data-i18n-aria="ui.theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        </button>
         <button class="nav__toggle" aria-label="Toggle navigation" data-i18n-aria="ui.menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -114,21 +127,23 @@
           <article class="card reveal">
             <h3>RamanSuite</h3>
             <p data-i18n="p2.desc">
-              A general-purpose Raman spectroscopy analysis application for MATLAB, built
-              around a single data structure that covers a spectral series taken against
-              any variable temperature, pressure, electric field. So an analysis
-              written once works on all of them. The window is a six-stage pipeline: load
-              a folder of spectra, correct them (dark, wavenumber calibration, instrument
-              response, Bose factor), fit a composite model to every spectrum, follow each
-              peak across the series with quality flags, fit the temperature dependence
-              with anharmonic and order-parameter models, and export a publication figure
-              together with the numbers behind it. The interface is a thin shell over a
-              library, so every button is a function that can also be called from a script.
-              Every folder of output carries a record of exactly what produced it, and
-              nothing is silently overwritten.
+              A free and open source program for analysing series of Raman spectra, from
+              raw files to physics. It comes in two versions: a Python desktop app for
+              Windows, macOS and Linux, and an add-on for MATLAB users. It loads a folder
+              of spectra taken against temperature or another variable, corrects them (dark,
+              wavenumber calibration, instrument response, Bose factor), fits peaks and
+              backgrounds to every spectrum, and follows each peak across the series. It
+              then fits the temperature dependence with Klemens, Balkanski, Landau or your
+              own models, and exports publication figures together with the numbers behind
+              them. The Python version can also write a draft paper as PDF, LaTeX or a web
+              page.
             </p>
-            <p style="margin-top:0.75rem"><em data-i18n="p2.stack">MATLAB · programmatic app · curve fitting · instrument-agnostic file I/O</em></p>
-            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/RamanSuite" target="_blank" rel="noopener" data-i18n="link.repo">Repo →</a></p>
+            <p style="margin-top:0.75rem"><em data-i18n="p2.stack">Python · MATLAB · curve fitting · Windows, macOS, Linux</em></p>
+            <p style="margin-top:0.5rem">
+              <a href="https://ramansuite.github.io" target="_blank" rel="noopener" data-i18n="p2.site">Website</a> ·
+              <a href="https://github.com/RamanSuite/RamanSuite-Python" target="_blank" rel="noopener" data-i18n="p2.py">Python version</a> ·
+              <a href="https://github.com/RamanSuite/RamanSuite-Matlab" target="_blank" rel="noopener" data-i18n="p2.ml">MATLAB version</a>
+            </p>
           </article>
         </div>
       </div>

@@ -15,6 +15,16 @@ if (toggle && links) {
   );
 }
 
+// Day / night button (the <head> script applies the starting theme)
+const themeBtn = document.querySelector(".theme-toggle");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+}
+
 // Current year in footer
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -32,9 +42,15 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   const ctx = canvas.getContext("2d");
   const band = canvas.parentElement;
 
-  // Palette (from CSS custom properties)
-  const DOT = "47, 111, 159";   // accent-2, link blue
-  const LINE = "31, 58, 95";    // accent, navy
+  // Palette (matches the CSS theme colors)
+  let DOT, LINE;
+  function setPalette() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    DOT = dark ? "122, 182, 224" : "47, 111, 159";
+    LINE = dark ? "150, 185, 220" : "31, 58, 95";
+  }
+  setPalette();
+  if (themeBtn) themeBtn.addEventListener("click", setPalette);
 
   let width = 0;
   let height = 0;

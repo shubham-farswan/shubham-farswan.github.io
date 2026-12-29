@@ -8,8 +8,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Day/night: set before first paint. Saved choice, else the visitor's system setting -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +38,10 @@
           <option value="fr" lang="fr">Français</option>
           <option value="es" lang="es">Español</option>
         </select>
+        <button class="theme-toggle" type="button" aria-label="Switch day / night mode" data-i18n-aria="ui.theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        </button>
         <button class="nav__toggle" aria-label="Toggle navigation" data-i18n-aria="ui.menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -56,7 +69,7 @@
           <article class="card reveal">
             <h3 data-i18n="area1.t">Multiferroics</h3>
             <p data-i18n="r1.d">
-              Spin–phonon and magnetoelectric coupling probed through phonon
+              Spin-phonon and magnetoelectric coupling probed through phonon
               anomalies, symmetry breaking, and mode softening across magnetic and
               ferroelectric transitions.
             </p>
@@ -95,7 +108,7 @@
             <h3>Theory &amp; model building</h3>
             <p>
               A growing interest: constructing effective spin and lattice
-              Hamiltonians to capture magnetic excitations, spin–phonon coupling,
+              Hamiltonians to capture magnetic excitations, spin-phonon coupling,
               and the physics behind the measured spectra.
             </p>
           </article>
@@ -116,7 +129,7 @@
             <li><strong>Computation:</strong> Density functional theory (DFT), first-principles calculations</li>
             <li><strong>Theory:</strong> Effective spin / lattice model Hamiltonians</li>
             -->
-            <li><strong data-i18n="m.analysis">Analysis:</strong> <span data-i18n="m.analysis.v">Phonon &amp; magnon mode fitting, spin–phonon coupling</span></li>
+            <li><strong data-i18n="m.analysis">Analysis:</strong> <span data-i18n="m.analysis.v">Phonon &amp; magnon mode fitting, spin-phonon coupling</span></li>
             <li><strong data-i18n="facts.systems">Systems:</strong> <span data-i18n="m.systems.v">Multiferroics, frustrated magnets, QSL candidates</span></li>
           </ul>
         </div>
