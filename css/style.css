@@ -130,23 +130,30 @@ a:hover { text-decoration: underline; }
 
 /* Language picker + mobile menu button */
 .nav__tools { display: flex; align-items: center; gap: 0.75rem; }
-.lang {
-  padding: 0.25rem 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--accent);
-  font: inherit; font-size: 0.875rem;
-  cursor: pointer;
+/* The select fills the whole pill; the icons sit on top and let clicks through */
+.lang { position: relative; flex: none; }
+.lang select {
+  appearance: none; -webkit-appearance: none;
+  height: 36px; padding: 0 1.75rem 0 2.2rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--accent);
+  font: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1;
+  cursor: pointer; transition: border-color 0.2s ease;
 }
-.lang:hover { border-color: var(--accent-2); }
+.lang svg {
+  position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none;
+  fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.lang__icon { left: 0.7rem; width: 18px; height: 18px; }
+.lang__caret { right: 0.65rem; width: 12px; height: 12px; }
+.lang select:hover, .theme-toggle:hover { border-color: var(--accent-2); }
+.lang select:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .theme-toggle {
   display: flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; padding: 0; flex: none;
-  border: 1px solid var(--border); border-radius: 8px;
-  background: var(--bg); color: var(--accent); cursor: pointer;
+  width: 36px; height: 36px; padding: 0; flex: none;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--bg); color: var(--accent); cursor: pointer; transition: border-color 0.2s ease;
 }
-.theme-toggle:hover { border-color: var(--accent-2); }
 .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
@@ -348,5 +355,7 @@ sup, sub { line-height: 0; }
   .nav { padding-left: 0.75rem; padding-right: 0.75rem; }
   .nav__brand { font-size: 0.95rem; }
   .nav__tools { gap: 0.25rem; }
-  .lang { font-size: 0.75rem; padding: 0.25rem 0.1rem; }
+  .lang select { padding: 0 0.5rem 0 1.8rem; }
+  .lang__icon { left: 0.5rem; }
+  .lang__caret { display: none; }
 }

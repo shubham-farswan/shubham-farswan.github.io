@@ -88,6 +88,7 @@ const I18N = {
     "p2.site": "网站",
     "p2.py": "Python 版",
     "p2.ml": "MATLAB 版",
+    "p2.org": "GitHub 组织",
   },
 
   fr: {
@@ -173,6 +174,7 @@ const I18N = {
     "p2.site": "Site web",
     "p2.py": "Version Python",
     "p2.ml": "Version MATLAB",
+    "p2.org": "Organisation GitHub",
   },
 
   es: {
@@ -258,6 +260,7 @@ const I18N = {
     "p2.site": "Sitio web",
     "p2.py": "Versión Python",
     "p2.ml": "Versión MATLAB",
+    "p2.org": "Organización en GitHub",
   },
 };
 
