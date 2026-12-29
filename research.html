@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research Shubham Farswan</title>
+  <title data-i18n="title.research">Research Shubham Farswan</title>
   <meta name="description" content="Research of Shubham Farswan: low-temperature Raman spectroscopy of multiferroics and quantum spin liquid candidates." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,24 +15,32 @@
   <header class="site-header">
     <nav class="nav">
       <a class="nav__brand" href="index.html">Shubham Farswan</a>
-      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
       <ul class="nav__links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="research.html" aria-current="page">Research</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="beyond.html">Beyond the Lab</a></li>
-        <li><a href="mailto:shubham.phy14@gmail.com">Contact</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="research.html" aria-current="page" data-i18n="nav.research">Research</a></li>
+        <li><a href="publications.html" data-i18n="nav.pubs">Publications</a></li>
+        <li><a href="beyond.html" data-i18n="nav.beyond">Beyond the Lab</a></li>
+        <li><a href="mailto:shubham.phy14@gmail.com" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <div class="nav__tools">
+        <select id="lang-select" class="lang" aria-label="Language" data-i18n-aria="ui.lang">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-Hans">中文</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+        <button class="nav__toggle" aria-label="Toggle navigation" data-i18n-aria="ui.menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
   <main>
     <div class="page-hero">
       <div class="container reveal">
-        <h1>Research</h1>
-        <p>
+        <h1 data-i18n="research.title">Research</h1>
+        <p data-i18n="research.lead">
           I grow quantum-material thin films by pulsed laser deposition and study
           them with temperature and polarization-dependent Raman scattering, down
           to cryogenic temperatures - tracking phonons, magnons, and their coupling
@@ -43,33 +51,33 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section__title reveal">Current directions</h2>
+        <h2 class="section__title reveal" data-i18n="research.current">Current directions</h2>
         <div class="cards">
           <article class="card reveal">
-            <h3>Multiferroics</h3>
-            <p>
+            <h3 data-i18n="area1.t">Multiferroics</h3>
+            <p data-i18n="r1.d">
               Spin–phonon and magnetoelectric coupling probed through phonon
               anomalies, symmetry breaking, and mode softening across magnetic and
               ferroelectric transitions.
             </p>
           </article>
           <article class="card reveal">
-            <h3>Quantum spin liquid candidates</h3>
-            <p>
+            <h3 data-i18n="r2.t">Quantum spin liquid candidates</h3>
+            <p data-i18n="r2.d">
               Searching for signatures of fractionalized and continuum excitations
               in the magnetic Raman response of frustrated magnets.
             </p>
           </article>
           <article class="card reveal">
-            <h3>Low-temperature Raman spectroscopy</h3>
-            <p>
+            <h3 data-i18n="r3.t">Low-temperature Raman spectroscopy</h3>
+            <p data-i18n="r3.d">
               Cryogenic, polarization-resolved measurements to disentangle lattice,
               spin, and electronic contributions to the scattered light.
             </p>
           </article>
           <article class="card reveal">
-            <h3>Thin-film growth (PLD)</h3>
-            <p>
+            <h3 data-i18n="r4.t">Thin-film growth (PLD)</h3>
+            <p data-i18n="r4.d">
               Synthesizing high-quality thin films of quantum materials by pulsed
               laser deposition, enabling controlled, sample-tailored spectroscopy.
             </p>
@@ -98,18 +106,18 @@
 
     <section class="section section--alt">
       <div class="container">
-        <h2 class="section__title reveal">Techniques &amp; methods</h2>
+        <h2 class="section__title reveal" data-i18n="research.methods">Techniques &amp; methods</h2>
         <div class="reveal">
           <ul class="facts">
-            <li><strong>Growth:</strong> Pulsed laser deposition (PLD) of thin films</li>
-            <li><strong>Spectroscopy:</strong> Raman scattering (temperature- &amp; polarization-dependent)</li>
-            <li><strong>Environment:</strong> Cryogenic / low-temperature setups</li>
+            <li><strong data-i18n="m.growth">Growth:</strong> <span data-i18n="m.growth.v">Pulsed laser deposition (PLD) of thin films</span></li>
+            <li><strong data-i18n="m.spec">Spectroscopy:</strong> <span data-i18n="m.spec.v">Raman scattering (temperature- &amp; polarization-dependent)</span></li>
+            <li><strong data-i18n="m.env">Environment:</strong> <span data-i18n="m.env.v">Cryogenic / low-temperature setups</span></li>
             <!-- TODO: re-enable when I have papers on these
             <li><strong>Computation:</strong> Density functional theory (DFT), first-principles calculations</li>
             <li><strong>Theory:</strong> Effective spin / lattice model Hamiltonians</li>
             -->
-            <li><strong>Analysis:</strong> Phonon &amp; magnon mode fitting, spin–phonon coupling</li>
-            <li><strong>Systems:</strong> Multiferroics, frustrated magnets, QSL candidates</li>
+            <li><strong data-i18n="m.analysis">Analysis:</strong> <span data-i18n="m.analysis.v">Phonon &amp; magnon mode fitting, spin–phonon coupling</span></li>
+            <li><strong data-i18n="facts.systems">Systems:</strong> <span data-i18n="m.systems.v">Multiferroics, frustrated magnets, QSL candidates</span></li>
           </ul>
         </div>
       </div>
@@ -118,13 +126,13 @@
 
   <footer id="contact" class="footer">
     <div class="container">
-      <h2 class="footer__title">Get in touch</h2>
-      <p class="footer__line">
+      <h2 class="footer__title" data-i18n="footer.title">Get in touch</h2>
+      <p class="footer__line" data-i18n="footer.line">
         Interested in collaborating on quantum materials, Raman spectroscopy, or an
         electronics / coding project? I'm always happy to talk - reach me at:
       </p>
       <p class="footer__line"><a href="mailto:shubham.phy14@gmail.com">shubham.phy14@gmail.com</a></p>
-      <p class="footer__line footer__addr">
+      <p class="footer__line footer__addr" data-i18n="footer.addr">
         Department of Physics · IIT Delhi · Hauz Khas, New Delhi 110016, India
       </p>
       <p class="footer__social">
@@ -132,10 +140,11 @@
         <a href="https://www.linkedin.com/in/shubham-farswan-15290a195/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/shubham-farswan" target="_blank" rel="noopener">GitHub</a>
       </p>
-      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. Hosted on GitHub Pages.</p>
+      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. <span data-i18n="footer.hosted">Hosted on GitHub Pages.</span></p>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

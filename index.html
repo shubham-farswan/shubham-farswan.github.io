@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubham Farswan  Low-Temperature Raman Spectroscopy of Quantum Materials</title>
+  <title data-i18n="title.home">Shubham Farswan  Low-Temperature Raman Spectroscopy of Quantum Materials</title>
   <meta name="description" content="Shubham Farswan — PhD research scholar at IIT Delhi studying multiferroics and quantum spin liquid candidates with low-temperature Raman spectroscopy." />
   <meta property="og:title" content="Shubham Farswan — Quantum Materials & Raman Spectroscopy" />
   <meta property="og:description" content="PhD research scholar at IIT Delhi: low-temperature Raman spectroscopy of multiferroics and quantum spin liquid candidates." />
@@ -18,16 +18,24 @@
   <header class="site-header">
     <nav class="nav">
       <a class="nav__brand" href="index.html">Shubham Farswan</a>
-      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
       <ul class="nav__links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="beyond.html">Beyond the Lab</a></li>
-        <li><a href="mailto:shubham.phy14@gmail.com">Contact</a></li>
+        <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+        <li><a href="research.html" data-i18n="nav.research">Research</a></li>
+        <li><a href="publications.html" data-i18n="nav.pubs">Publications</a></li>
+        <li><a href="beyond.html" data-i18n="nav.beyond">Beyond the Lab</a></li>
+        <li><a href="mailto:shubham.phy14@gmail.com" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <div class="nav__tools">
+        <select id="lang-select" class="lang" aria-label="Language" data-i18n-aria="ui.lang">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-Hans">中文</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+        <button class="nav__toggle" aria-label="Toggle navigation" data-i18n-aria="ui.menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -43,16 +51,16 @@
         </div>
         <div class="hero__intro reveal">
           <h1>Shubham Farswan</h1>
-          <p class="hero__role">PhD Research Scholar · Experimental Condensed Matter Physics</p>
-          <p class="hero__affil">Department of Physics, Indian Institute of Technology Delhi</p>
-          <p class="hero__blurb">
+          <p class="hero__role" data-i18n="hero.role">PhD Research Scholar · Experimental Condensed Matter Physics</p>
+          <p class="hero__affil" data-i18n="hero.affil">Department of Physics, Indian Institute of Technology Delhi</p>
+          <p class="hero__blurb" data-i18n="hero.blurb">
             I grow and probe quantum materials - thin films by pulsed laser
             deposition and low-temperature Raman spectroscopy - focusing on
             multiferroics and quantum spin liquid candidates.
           </p>
           <div class="hero__links">
-            <a class="btn" href="mailto:shubham.phy14@gmail.com">Email</a>
-            <a class="btn btn--ghost" href="assets/cv.pdf">CV (PDF)</a>
+            <a class="btn" href="mailto:shubham.phy14@gmail.com" data-i18n="btn.email">Email</a>
+            <a class="btn btn--ghost" href="assets/cv.pdf" data-i18n="btn.cv">CV (PDF)</a>
             <a class="btn btn--ghost" href="https://scholar.google.com/citations?user=ZnzBCkEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
             <a class="btn btn--ghost" href="https://www.linkedin.com/in/shubham-farswan-15290a195/" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn--ghost" href="https://github.com/shubham-farswan" target="_blank" rel="noopener">GitHub</a>
@@ -64,9 +72,9 @@
     <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container">
-        <h2 class="section__title reveal">About</h2>
+        <h2 class="section__title reveal" data-i18n="about.title">About</h2>
         <div class="reveal">
-          <p>
+          <p data-i18n="about.p1">
             I am a fourth-year PhD research scholar in the Department of Physics at
             the Indian Institute of Technology (IIT) Delhi, advised by
             <strong>Dr. Kaushik Sen</strong>. My research combines
@@ -79,7 +87,7 @@
             <strong>density functional theory (DFT)</strong> calculations.
             -->
           </p>
-          <p>
+          <p data-i18n="about.p2">
             I am especially interested in <strong>multiferroics</strong> - where
             magnetism and ferroelectricity coexist and couple and in
             <strong>quantum spin liquid candidates</strong>, whose exotic magnetic
@@ -88,10 +96,10 @@
             and embedded systems (see <a href="beyond.html">Beyond the Lab</a>).
           </p>
           <ul class="facts">
-            <li><strong>Advisor:</strong> Dr. Kaushik Sen</li>
-            <li><strong>Institute:</strong> IIT Delhi</li>
-            <li><strong>Methods:</strong> PLD thin-film growth &amp; low-temperature Raman</li>
-            <li><strong>Systems:</strong> Multiferroics, quantum spin liquids</li>
+            <li><strong data-i18n="facts.advisor">Advisor:</strong> Dr. Kaushik Sen</li>
+            <li><strong data-i18n="facts.institute">Institute:</strong> IIT Delhi</li>
+            <li><strong data-i18n="facts.methods">Methods:</strong> <span data-i18n="facts.methods.v">PLD thin-film growth &amp; low-temperature Raman</span></li>
+            <li><strong data-i18n="facts.systems">Systems:</strong> <span data-i18n="facts.systems.v">Multiferroics, quantum spin liquids</span></li>
           </ul>
         </div>
       </div>
@@ -100,22 +108,22 @@
     <!-- HIGHLIGHTS -->
     <section class="section section--alt">
       <div class="container">
-        <h2 class="section__title reveal">At a glance</h2>
+        <h2 class="section__title reveal" data-i18n="glance.title">At a glance</h2>
         <div class="cards">
           <article class="card reveal">
-            <h3>Research</h3>
-            <p>PLD thin-film growth and low-temperature Raman on multiferroics and quantum spin liquid candidates.</p>
-            <p style="margin-top:0.75rem"><a href="research.html">Explore research →</a></p>
+            <h3 data-i18n="research.title">Research</h3>
+            <p data-i18n="glance.research">PLD thin-film growth and low-temperature Raman on multiferroics and quantum spin liquid candidates.</p>
+            <p style="margin-top:0.75rem"><a href="research.html" data-i18n="glance.research.link">Explore research →</a></p>
           </article>
           <article class="card reveal">
-            <h3>Publications</h3>
-            <p>Peer-reviewed work on quantum materials and their excitations.</p>
-            <p style="margin-top:0.75rem"><a href="publications.html">See publications →</a></p>
+            <h3 data-i18n="pubs.title">Publications</h3>
+            <p data-i18n="glance.pubs">Peer-reviewed work on quantum materials and their excitations.</p>
+            <p style="margin-top:0.75rem"><a href="publications.html" data-i18n="glance.pubs.link">See publications →</a></p>
           </article>
           <article class="card reveal">
-            <h3>Beyond the Lab</h3>
-            <p>Electronics, programming, and embedded development.</p>
-            <p style="margin-top:0.75rem"><a href="beyond.html">See projects →</a></p>
+            <h3 data-i18n="nav.beyond">Beyond the Lab</h3>
+            <p data-i18n="glance.beyond">Electronics, programming, and embedded development.</p>
+            <p style="margin-top:0.75rem"><a href="beyond.html" data-i18n="glance.beyond.link">See projects →</a></p>
           </article>
         </div>
       </div>
@@ -124,13 +132,13 @@
 
   <footer id="contact" class="footer">
     <div class="container">
-      <h2 class="footer__title">Get in touch</h2>
-      <p class="footer__line">
+      <h2 class="footer__title" data-i18n="footer.title">Get in touch</h2>
+      <p class="footer__line" data-i18n="footer.line">
         Interested in collaborating on quantum materials, Raman spectroscopy, or an
         electronics / coding project? I'm always happy to talk - reach me at:
       </p>
       <p class="footer__line"><a href="mailto:shubham.phy14@gmail.com">shubham.phy14@gmail.com</a></p>
-      <p class="footer__line footer__addr">
+      <p class="footer__line footer__addr" data-i18n="footer.addr">
         Department of Physics · IIT Delhi · Hauz Khas, New Delhi 110016, India
       </p>
       <p class="footer__social">
@@ -138,10 +146,11 @@
         <a href="https://www.linkedin.com/in/shubham-farswan-15290a195/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/shubham-farswan" target="_blank" rel="noopener">GitHub</a>
       </p>
-      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. Hosted on GitHub Pages.</p>
+      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. <span data-i18n="footer.hosted">Hosted on GitHub Pages.</span></p>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

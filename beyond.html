@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beyond the Lab - Shubham Farswan</title>
+  <title data-i18n="title.beyond">Beyond the Lab - Shubham Farswan</title>
   <meta name="description" content="Electronics, programming, app development, and embedded systems projects by Shubham Farswan." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,24 +15,32 @@
   <header class="site-header">
     <nav class="nav">
       <a class="nav__brand" href="index.html">Shubham Farswan</a>
-      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
       <ul class="nav__links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="beyond.html" aria-current="page">Beyond the Lab</a></li>
-        <li><a href="mailto:shubham.phy14@gmail.com">Contact</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="research.html" data-i18n="nav.research">Research</a></li>
+        <li><a href="publications.html" data-i18n="nav.pubs">Publications</a></li>
+        <li><a href="beyond.html" aria-current="page" data-i18n="nav.beyond">Beyond the Lab</a></li>
+        <li><a href="mailto:shubham.phy14@gmail.com" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <div class="nav__tools">
+        <select id="lang-select" class="lang" aria-label="Language" data-i18n-aria="ui.lang">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-Hans">中文</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+        <button class="nav__toggle" aria-label="Toggle navigation" data-i18n-aria="ui.menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
   <main>
     <div class="page-hero">
       <div class="container reveal">
-        <h1>Beyond the Lab</h1>
-        <p>
+        <h1 data-i18n="nav.beyond">Beyond the Lab</h1>
+        <p data-i18n="beyond.lead">
           Outside of physics, I like designing and building things end-to-end. 
           from circuits to firmware to apps. A running instrument in the lab is
           often as much electronics and code as it is physics.
@@ -42,31 +50,31 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section__title reveal">What I build</h2>
+        <h2 class="section__title reveal" data-i18n="build.title">What I build</h2>
         <div class="cards">
           <article class="card reveal">
-            <h3>Electronics</h3>
-            <p>
+            <h3 data-i18n="b1.t">Electronics</h3>
+            <p data-i18n="b1.d">
               Analog and digital circuit design, PCB layout, sensors, and
               instrumentation for measurement and control.
             </p>
           </article>
           <article class="card reveal">
-            <h3>Programming</h3>
-            <p>
+            <h3 data-i18n="b2.t">Programming</h3>
+            <p data-i18n="b2.d">
               Data acquisition, analysis, and automation, Python for scientific
               computing, plus general-purpose scripting and tooling.
             </p>
           </article>
           <article class="card reveal">
-            <h3>App Development</h3>
-            <p>
+            <h3 data-i18n="b3.t">App Development</h3>
+            <p data-i18n="b3.d">
               Building desktop, and web application for lab utilities.
             </p>
           </article>
           <article class="card reveal">
-            <h3>Embedded Systems</h3>
-            <p>
+            <h3 data-i18n="b4.t">Embedded Systems</h3>
+            <p data-i18n="b4.d">
               Microcontroller firmware (Arduino, ESP32, STM32), real-time control,
               and hardware-software integration.
             </p>
@@ -77,9 +85,9 @@
 
     <section class="section section--alt">
       <div class="container">
-        <h2 class="section__title reveal">Selected projects</h2>
+        <h2 class="section__title reveal" data-i18n="projects.title">Selected projects</h2>
         <div class="reveal">
-          <p class="section__lead">
+          <p class="section__lead" data-i18n="projects.lead">
             Both of these grew out of everyday problems in the lab - an instrument that
             was tedious to drive by hand, and an analysis that was being rebuilt from
             scratch for every new sample. They live on my
@@ -89,7 +97,7 @@
         <div class="cards">
           <article class="card reveal">
             <h3>Lake Shore 335 Controller GUI</h3>
-            <p>
+            <p data-i18n="p1.desc">
               A standalone Windows desktop application for the Lake Shore Model 335
               cryogenic temperature controller, written in Python with PyQt5. It scans for
               available COM ports, connects to the instrument over serial, and polls it in
@@ -101,11 +109,11 @@
               so it runs on a lab machine with no Python installed.
             </p>
             <p style="margin-top:0.75rem"><em>Python · PyQt5 · pySerial · Matplotlib · PyInstaller</em></p>
-            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/Lakeshore-GUI" target="_blank" rel="noopener">Repo →</a></p>
+            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/Lakeshore-GUI" target="_blank" rel="noopener">Lake Shore 335 Controller GUI</a></p>
           </article>
           <article class="card reveal">
             <h3>RamanSuite</h3>
-            <p>
+            <p data-i18n="p2.desc">
               A general-purpose Raman spectroscopy analysis application for MATLAB, built
               around a single data structure that covers a spectral series taken against
               any variable temperature, pressure, electric field. So an analysis
@@ -119,8 +127,8 @@
               Every folder of output carries a record of exactly what produced it, and
               nothing is silently overwritten.
             </p>
-            <p style="margin-top:0.75rem"><em>MATLAB · programmatic app · curve fitting · instrument-agnostic file I/O</em></p>
-            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/RamanSuite" target="_blank" rel="noopener">Repo →</a></p>
+            <p style="margin-top:0.75rem"><em data-i18n="p2.stack">MATLAB · programmatic app · curve fitting · instrument-agnostic file I/O</em></p>
+            <p style="margin-top:0.5rem"><a href="https://github.com/shubham-farswan/RamanSuite" target="_blank" rel="noopener" data-i18n="link.repo">Repo →</a></p>
           </article>
         </div>
       </div>
@@ -129,13 +137,13 @@
 
   <footer id="contact" class="footer">
     <div class="container">
-      <h2 class="footer__title">Get in touch</h2>
-      <p class="footer__line">
+      <h2 class="footer__title" data-i18n="footer.title">Get in touch</h2>
+      <p class="footer__line" data-i18n="footer.line">
         Interested in collaborating on quantum materials, Raman spectroscopy, or an
         electronics / coding project? I'm always happy to talk - reach me at:
       </p>
       <p class="footer__line"><a href="mailto:shubham.phy14@gmail.com">shubham.phy14@gmail.com</a></p>
-      <p class="footer__line footer__addr">
+      <p class="footer__line footer__addr" data-i18n="footer.addr">
         Department of Physics · IIT Delhi · Hauz Khas, New Delhi 110016, India
       </p>
       <p class="footer__social">
@@ -143,10 +151,11 @@
         <a href="https://www.linkedin.com/in/shubham-farswan-15290a195/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/shubham-farswan" target="_blank" rel="noopener">GitHub</a>
       </p>
-      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. Hosted on GitHub Pages.</p>
+      <p class="footer__copy">© <span id="year"></span> Shubham Farswan. <span data-i18n="footer.hosted">Hosted on GitHub Pages.</span></p>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
