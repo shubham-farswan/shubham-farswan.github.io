@@ -295,10 +295,48 @@ const I18N = {
   const saved = store.get();
   const lang = LANGS.includes(saved) ? saved : fromBrowser || "en";
 
-  const select = document.getElementById("lang-select");
-  if (select) {
-    select.value = lang;
-    select.addEventListener("change", () => { store.set(select.value); apply(select.value); });
+  // Language menu
+  const box = document.querySelector(".lang");
+  if (box) {
+    const btn = box.querySelector(".lang__btn");
+    const items = [...box.querySelectorAll("[data-lang]")];
+
+    const mark = (code) => items.forEach((el) => {
+      const on = el.dataset.lang === code;
+      el.setAttribute("aria-checked", String(on));
+      if (on) box.querySelector(".lang__current").textContent = el.dataset.short;
+    });
+    const setOpen = (open) => {
+      box.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    const focusCurrent = () =>
+      items.find((el) => el.getAttribute("aria-checked") === "true").focus();
+
+    mark(lang);
+    btn.addEventListener("click", () => {
+      const open = !box.classList.contains("open");
+      setOpen(open);
+      if (open) focusCurrent();
+    });
+    items.forEach((el) => el.addEventListener("click", () => {
+      store.set(el.dataset.lang);
+      apply(el.dataset.lang);
+      mark(el.dataset.lang);
+      setOpen(false);
+      btn.focus();
+    }));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && box.classList.contains("open")) { setOpen(false); btn.focus(); return; }
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      if (!box.classList.contains("open")) { setOpen(true); focusCurrent(); return; }
+      items[(items.indexOf(document.activeElement) + step + items.length) % items.length].focus();
+    });
+    // Close when clicking or tabbing elsewhere
+    document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) setOpen(false); });
+    box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) setOpen(false); });
   }
   if (lang !== "en") apply(lang);
 })();

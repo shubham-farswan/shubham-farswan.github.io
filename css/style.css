@@ -130,24 +130,48 @@ a:hover { text-decoration: underline; }
 
 /* Language picker + mobile menu button */
 .nav__tools { display: flex; align-items: center; gap: 0.75rem; }
-/* The select fills the whole pill; the icons sit on top and let clicks through */
 .lang { position: relative; flex: none; }
-.lang select {
-  appearance: none; -webkit-appearance: none;
-  height: 36px; padding: 0 1.75rem 0 2.2rem;
+.lang__btn {
+  display: flex; align-items: center; gap: 0.45rem;
+  height: 36px; padding: 0 0.75rem;
   border: 1px solid var(--border); border-radius: 999px;
   background: var(--bg); color: var(--accent);
   font: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1;
   cursor: pointer; transition: border-color 0.2s ease;
 }
-.lang svg {
-  position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none;
-  fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+.lang__btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang__icon { width: 18px; height: 18px; }
+.lang__caret { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.lang.open .lang__caret { transform: rotate(180deg); }
+.lang__menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  min-width: 160px; padding: 6px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
 }
-.lang__icon { left: 0.7rem; width: 18px; height: 18px; }
-.lang__caret { right: 0.65rem; width: 12px; height: 12px; }
-.lang select:hover, .theme-toggle:hover { border-color: var(--accent-2); }
-.lang select:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.lang.open .lang__menu {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.16s ease, transform 0.16s ease; /* visible at once, so it can take focus */
+}
+.lang__menu button {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 0.6rem 0.75rem;
+  border: 0; border-radius: 9px; background: none; color: var(--text);
+  font: inherit; font-size: 0.925rem; line-height: 1.3; text-align: left; cursor: pointer;
+}
+.lang__menu button:hover, .lang__menu button:focus-visible { background: var(--bg-alt); color: var(--accent-2); outline: none; }
+.lang__menu button[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+.lang__menu button[aria-checked="true"]::after {
+  content: ""; width: 5px; height: 10px; margin: -3px 4px 0 1rem;
+  border: solid var(--accent-3); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+[data-theme="dark"] .lang__menu { background: #182331; }
+[data-theme="dark"] .lang__menu button:hover,
+[data-theme="dark"] .lang__menu button:focus-visible { background: #223247; }
+.lang__btn:hover, .lang.open .lang__btn, .theme-toggle:hover { border-color: var(--accent-2); }
+.lang__btn:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .theme-toggle {
   display: flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; padding: 0; flex: none;
@@ -322,6 +346,7 @@ sup, sub { line-height: 0; }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .lang__menu, .lang.open .lang__menu, .lang__caret { transition: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -355,7 +380,6 @@ sup, sub { line-height: 0; }
   .nav { padding-left: 0.75rem; padding-right: 0.75rem; }
   .nav__brand { font-size: 0.95rem; }
   .nav__tools { gap: 0.25rem; }
-  .lang select { padding: 0 0.5rem 0 1.8rem; }
-  .lang__icon { left: 0.5rem; }
+  .lang__btn { padding: 0 0.5rem; gap: 0.3rem; }
   .lang__caret { display: none; }
 }
